@@ -140,12 +140,35 @@ button{cursor:pointer}
 .rbtn span{font-size:13.5px;color:var(--sub)}
 #toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translate(-50%,20px);opacity:0;background:var(--ink);color:#fff;padding:12px 18px;border-radius:99px;font-weight:700;font-size:14.5px;z-index:40;transition:.25s;pointer-events:none;width:max-content;max-width:calc(100vw - 32px);text-align:center;word-break:keep-all}
 #toast.show{opacity:1;transform:translate(-50%,0)}
+/* ── 06 학원 숙제 (체크리스트 아래 칸, 구글 시트 '숙제' 탭과 연결) ── */
+.hwb{margin-top:14px;background:#fff;border:2.5px solid var(--ink);border-radius:16px;overflow:hidden;--c:#ffc21a;--cl:#ffd45c;--cd:#b88400;--ci:#15171c}
+.hwb .ph .s{word-break:keep-all}
+.hg{display:flex;align-items:baseline;gap:8px;margin:14px 0 0;padding-bottom:4px;border-bottom:2.5px solid var(--ink);font-family:'Black Han Sans',sans-serif;font-size:17px;line-height:1.2}
+.hg small{font:600 14px/1 Oswald,sans-serif;color:var(--sub)}
+.hg.late{color:#e0204f;border-color:#e0204f}
+.hwrow{display:flex;align-items:flex-start;gap:12px;width:100%;border:0;border-bottom:1.5px dashed var(--line);background:none;padding:12px 0;text-align:left;min-height:58px}
+.hwrow:disabled{cursor:default}
+.hwrow .cb{margin-top:2px}
+.ro .hwrow:not(.done) .cb{border-color:#9aa0aa}
+.hx{flex:1;min-width:0}
+.hm{display:flex;flex-wrap:wrap;align-items:center;gap:4px 7px;font-size:13px;font-weight:700;color:var(--sub);line-height:1.3}
+.sj{background:var(--c);color:var(--ci);border:2px solid var(--ink);border-radius:5px;padding:1px 6px;font-size:12px;font-weight:900}
+.ht{display:block;margin-top:4px;font-size:16.5px;font-weight:700;line-height:1.35;word-break:keep-all}
+.hn2{display:block;margin-top:2px;font-size:13.5px;font-weight:500;color:var(--sub);line-height:1.4;word-break:keep-all}
+.hwrow.done .ht{color:var(--sub);text-decoration:line-through;text-decoration-color:#e0204f;text-decoration-thickness:2.5px}
+.dd{flex:none;text-align:right;max-width:7.5em}
+.dd b{display:block;font:700 19px/1.1 Oswald,'Noto Sans KR',sans-serif;white-space:nowrap}
+.dd small{display:block;margin-top:3px;font-size:12px;font-weight:700;color:var(--sub);line-height:1.3;word-break:keep-all}
+.dd.late b,.dd.late small:first-of-type{color:#e0204f}
+.hwrow.done .dd b{color:var(--sub);font-size:16px}
+.hold{margin:14px 0 4px}
+.hold summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:700;font-size:14.5px;color:var(--sub)}
 @media (max-width:380px){.ttl{font-size:21px}.tab .nm{font-size:14.5px}.ib .lab{display:none}.ib.hist{width:44px;padding:0;justify-content:center}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
-<div id="pv" class="pv" hidden>미리보기 · 예시 데이터예요 (실제 앱은 구글 시트에 저장돼요) · 비밀번호 0000</div>
+<div id="pv" class="pv" hidden>미리보기 · 체크리스트와 학원 숙제 모두 예시 데이터예요 (실제 앱은 구글 시트에 저장돼요) · 비밀번호 0000</div>
 <div class="wrap">
   <header class="top">
     <div>
@@ -174,6 +197,11 @@ button{cursor:pointer}
 
   <nav class="tabs" id="tabs" aria-label="카테고리"></nav>
   <main class="panel" id="panel"><div class="empty">오늘 체크리스트를 불러오는 중…</div></main>
+
+  <section class="hwb" id="hwBox" aria-label="학원 숙제">
+    <div class="ph"><div><span class="n">06</span><h2>학원 숙제</h2><div class="s" id="hwSub">오늘 학원</div></div><div class="cnt" id="hwCnt">0 / 0</div></div>
+    <div class="list" id="hwList"><div class="empty">숙제를 불러오는 중…</div></div>
+  </section>
 
   <div class="foot"><button class="lnk" id="btnRole"></button></div>
 </div>
@@ -231,6 +259,18 @@ const CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke
 const LOCK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10.5" width="15" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg>';
 const EYE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
 
+/* 학원 시간표 (요일 0=일 … 6=토): [과목, 수업/메타, 시작] — 숙제 칸 위 '오늘 학원' 줄에 써요 */
+const WEEK = {
+  1:[['수학','수업','17:00'],['영어','메타','19:35'],['국어','메타','20:50']],
+  2:[['수학','메타','17:00'],['수학','수업','19:35']],
+  3:[['수학','수업','17:00']],
+  4:[['영어','수업','17:00']],
+  5:[['국어','수업','17:00']],
+  6:[],
+  0:[['과학','수업','17:00']]
+};
+const SUBJ = {'수학':{c:'#1e7bff', ci:'#ffffff'}, '영어':{c:'#ff3d6e', ci:'#ffffff'}, '국어':{c:'#12a150', ci:'#ffffff'}, '과학':{c:'#ff7a1a', ci:'#15171c'}};
+
 const $ = id => document.getElementById(id);
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 const cv = c => `--c:${c.c};--cl:${c.cl};--cd:${c.cd};--ci:${c.ci}`;
@@ -270,11 +310,24 @@ function makeMock(){
   ['07:12','07:20','07:26','07:35'].forEach((c,j) => t0.cats.morning[j].c = c);
   t0.cats.todo[0].t = '수행평가 자료 찾기';
   db[t0.date] = t0;
+  const plus = n => ymd(Date.now() + n*864e5);
+  const hw = [
+    {id:'m1', s:'수학', book:'마플 시너지 공통수학1', task:'이차함수 803번까지 풀기', note:'수업에서 배운 고등식 접근으로 풀기', due:plus(0), time:'17:00', when:'수학 수업 전', done:false, doneAt:''},
+    {id:'m2', s:'수학', book:'ㅅㅎ노트', task:'4~6쪽 예습, 주요 공식 외우기', note:'', due:plus(0), time:'17:00', when:'수학 수업 전', done:true, doneAt:today() + ' 15:40'},
+    {id:'e1', s:'영어', book:'워드마스터 수능2000', task:'DAY 11~20 단어 누적 암기', note:'메타 시간에 누적 테스트', due:plus(1), time:'', when:'메타 시간 테스트', done:false, doneAt:''},
+    {id:'e2', s:'영어', book:'블랙라벨 내신 어법', task:'p.58~63 풀고 채점까지', note:'', due:plus(3), time:'17:00', when:'영어 수업 전', done:false, doneAt:''},
+    {id:'e3', s:'영어', book:'올림포스 영어독해', task:'p.114~122 풀고 채점까지', note:'', due:plus(3), time:'17:00', when:'영어 수업 전', done:false, doneAt:''},
+    {id:'k1', s:'국어', book:'매3비', task:'비문학 독해 이번 주 3회', note:'주 5회에서 주 3회로 줄어듦', due:plus(8), time:'17:00', when:'국어 수업 전', done:false, doneAt:''},
+    {id:'k0', s:'국어', book:'매3비', task:'p.47까지 따라잡기', note:'', due:plus(-1), time:'17:00', when:'국어 수업 전', done:false, doneAt:''},
+    {id:'s0', s:'과학', book:'오투 통합과학1', task:'물질의 규칙성 개념 정리', note:'', due:plus(-3), time:'17:00', when:'과학 수업 전', done:true, doneAt:plus(-4) + ' 21:10'}
+  ];
   const mustToday = d => { if (d !== today()) throw new Error('LOCKED'); return db[d] || (db[d] = fresh(d)); };
   const find = (r,id) => { for (const k of FIXED.concat('todo')) { const x = (r.cats[k]||[]).find(v => v.id === id); if (x) return x; } return null; };
   const wait = r => (r && r.last && tpl.gapSec) ? Math.max(0, r.last + tpl.gapSec*1000 - Date.now()) : 0;
   const load = d => { const t = today(); d = d || t; if (d === t && !db[t]) db[t] = fresh(t); return {today:t, date:d, locked:d !== t, rec:db[d] || null, goal:tpl.goal, motto:tpl.motto, gapSec:tpl.gapSec, waitMs:d === t ? wait(db[d]) : 0}; };
   const A = {
+    api_hwLoad(){ return {today:today(), items:hw}; },
+    api_hwToggle(id, on){ const x = hw.find(v => v.id === id); if (!x) throw new Error('NO_ITEM'); x.done = !!on; x.doneAt = on ? today() + ' ' + hm() : ''; return {today:today(), items:hw}; },
     api_load: load,
     api_toggle(d,id,on){
       const r = mustToday(d); const x = find(r,id); if (!x) throw new Error('NO_ITEM');
@@ -356,7 +409,7 @@ function apply(r){
 }
 
 /* ── 화면 그리기 ── */
-function render(){ renderHead(); renderTabs(); renderPanel(); }
+function render(){ renderHead(); renderTabs(); renderPanel(); renderHw(); }
 
 function renderHead(){
   const p = parts(S.date);
@@ -640,7 +693,86 @@ async function saveEdit(){
 }
 function cancelEdit(){ S.pw = null; S.edit = null; closeScreen('edit'); }
 
+/* ── 06 학원 숙제: 구글 시트 '숙제' 탭에서 불러오고, 체크하면 시트에 저장해요 (가족 폰 모두 같이 보여요) ──
+   체크해도 그 자리에 남고 빨간 줄이 그어져요. 다 한 숙제는 마감일이 지나면 '지난 완료 숙제'로 접혀요. */
+const H = {items:[], today:null, loaded:false, err:false, pending:0, openOld:false, last:0};
+const dnum = d => { const p = parts(d); return Date.UTC(p.y, p.m - 1, p.d) / 864e5; };
+const hwDay = () => H.today || S.today;
+const hwN = x => dnum(x.due) - dnum(hwDay());
+const tv = x => x.time || '99:99';
+const byDue = (a, b) => a.due !== b.due ? (a.due < b.due ? -1 : 1) : (tv(a) < tv(b) ? -1 : tv(a) > tv(b) ? 1 : 0);
+const shortStamp = s => { const m = String(s || '').match(/^\d{4}-(\d{2})-(\d{2})\s+(\d{1,2}:\d{2})/); return m ? `${+m[1]}/${+m[2]} ${m[3]}` : String(s || ''); };
+
+function hwRow(x, ro){
+  const s = SUBJ[x.s] || {c:'#5a5f6b', ci:'#ffffff'}, n = hwN(x), p = parts(x.due);
+  const lab = n < 0 ? `${-n}일 지남` : n === 0 ? '오늘까지' : n === 1 ? '내일까지' : `D-${n}`;
+  const dt = `${p.m}/${p.d} ${DOW[p.w]}${x.time ? ' ' + x.time : ''}`;
+  const right = x.done
+    ? `<b>완료</b>${x.doneAt ? `<small>${esc(shortStamp(x.doneAt))}</small>` : ''}`
+    : `<b>${esc(lab)}</b><small>${esc(dt)}</small>${x.when ? `<small>${esc(x.when)}</small>` : ''}`;
+  return `<button class="hwrow${x.done ? ' done' : ''}" data-hw="${esc(x.id)}" style="--c:${s.c};--ci:${s.ci}" ${ro ? 'disabled' : ''} aria-pressed="${!!x.done}">
+    <span class="cb">${CHECK}</span>
+    <span class="hx"><span class="hm"><span class="sj">${esc(x.s)}</span>${x.book ? `<span>${esc(x.book)}</span>` : ''}</span><span class="ht">${esc(x.task)}</span>${x.note ? `<span class="hn2">${esc(x.note)}</span>` : ''}</span>
+    <span class="dd${!x.done && n < 0 ? ' late' : ''}">${right}</span></button>`;
+}
+
+function renderHw(){
+  const box = $('hwBox'), t = hwDay();
+  box.hidden = !!S.locked;
+  if (S.locked || !t) return;
+  const w = WEEK[parts(t).w] || [];
+  $('hwSub').textContent = w.length ? '오늘 학원 · ' + w.map(c => `${c[0]} ${c[1]} ${c[2]}`).join(', ') : '오늘은 학원 없는 날';
+  const ro = S.role !== 'kid';
+  const act = H.items.filter(x => !(x.done && hwN(x) < 0)).sort(byDue);
+  const old = H.items.filter(x => x.done && hwN(x) < 0).sort((a, b) => byDue(b, a));
+  $('hwCnt').textContent = `${act.filter(x => x.done).length} / ${act.length}`;
+  let body;
+  if (!H.loaded) body = `<div class="empty">${H.err ? '숙제를 불러오지 못했어요.<br>잠시 후 다시 열어 주세요.' : '숙제를 불러오는 중…'}</div>`;
+  else if (!H.items.length) body = '<div class="empty">등록된 학원 숙제가 없어요.<br>선생님 카톡이 오면 여기에 정리돼요.</div>';
+  else {
+    const eow = (7 - parts(t).w) % 7;
+    const G = [['late','기한 지남',n => n < 0],['today','오늘까지',n => n === 0],['tmr','내일까지',n => n === 1],['wk','이번 주',n => n > 1 && n <= eow],['later','다음 주 이후',n => n > 1 && n > eow]];
+    body = act.length ? G.map(([k, lab, f]) => {
+      const g = act.filter(x => f(hwN(x))); if (!g.length) return '';
+      return `<div class="hg ${k}">${lab}<small>${g.filter(x => x.done).length}/${g.length}</small></div>${g.map(x => hwRow(x, ro)).join('')}`;
+    }).join('') : '<div class="empty">남은 숙제가 없어요.</div>';
+    if (old.length) body += `<details class="hold" id="hwOld"${H.openOld ? ' open' : ''}><summary>지난 완료 숙제 ${old.length}개</summary>${old.map(x => hwRow(x, ro)).join('')}</details>`;
+  }
+  const list = $('hwList'); list.innerHTML = body; list.classList.toggle('ro', ro);
+}
+
+function applyHw(r){
+  if (!r || !Array.isArray(r.items)) return;
+  H.items = r.items; H.today = r.today || H.today; H.loaded = true; H.err = false; H.last = Date.now();
+  if (S.loaded) renderHw();
+}
+async function loadHw(){
+  if (H.pending) return;
+  try { const r = await api('api_hwLoad'); if (!H.pending) applyHw(r); }
+  catch(e){ if (!H.loaded) { H.err = true; if (S.loaded) renderHw(); } }
+}
+async function toggleHw(id){
+  if (S.role !== 'kid' || S.locked) return;
+  const x = H.items.find(v => v.id === id); if (!x) return;
+  const prev = {done:x.done, doneAt:x.doneAt};
+  x.done = !x.done; x.doneAt = x.done ? `${S.today} ${hm()}` : '';
+  renderHw();
+  if (x.done) {
+    const today = H.items.filter(v => hwN(v) === 0);
+    if (today.length && today.every(v => v.done)) toast('오늘까지 할 학원 숙제 끝! 잘했어.');
+  }
+  H.pending++;
+  try { const r = await write('api_hwToggle', id, x.done); H.pending--; if (!H.pending) applyHw(r); }
+  catch(e){ H.pending--; x.done = prev.done; x.doneAt = prev.doneAt; renderHw(); toast('숙제 체크를 저장하지 못했어요. 인터넷 연결을 확인해 주세요.'); }
+}
+function pollHw(){
+  if (document.visibilityState !== 'visible' || S.locked || !$('hist').hidden || !$('edit').hidden) return;
+  if (Date.now() - H.last > 50000) loadHw();
+}
+
 /* ── 이벤트 ── */
+$('hwList').addEventListener('click', ev => { const b = ev.target.closest('[data-hw]'); if (b && !b.disabled) toggleHw(b.dataset.hw); });
+$('hwList').addEventListener('toggle', ev => { if (ev.target.id === 'hwOld') H.openOld = ev.target.open; }, true);
 $('tabs').addEventListener('click', ev => { const t = ev.target.closest('.tab'); if (!t) return; S.cat = +t.dataset.i; renderTabs(); renderPanel(); });
 $('panel').addEventListener('click', ev => {
   if (ev.target.closest('#retry')) { loadDay(null); return; }
@@ -669,7 +801,7 @@ $('roleModal').addEventListener('click', ev => {
   S.role = b.dataset.role; store.set('km_role', S.role); $('roleModal').hidden = true;
   if (S.loaded) render();
 });
-document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') poll(); });
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') { poll(); H.last = 0; pollHw(); } });
 
 /* ── 시작 ── */
 if (!live && !remote) $('pv').hidden = false;
@@ -680,7 +812,9 @@ else if (store.set('km_probe', '1')) $('roleModal').hidden = false;
 $('btnRole').textContent = '이 폰 사용자 바꾸기';
 const slow = setTimeout(() => { if (!S.loaded) showLoadErr(); }, 25000);
 loadDay(null).then(() => clearTimeout(slow));
+loadHw();
 setInterval(poll, 20000);
+setInterval(pollHw, 10000);
 setInterval(() => { if (S.loaded) tick(); }, 250);
 }
 </script>
