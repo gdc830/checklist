@@ -163,6 +163,58 @@ button{cursor:pointer}
 .hwrow.done .dd b{color:var(--sub);font-size:16px}
 .hold{margin:14px 0 4px}
 .hold summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:700;font-size:14.5px;color:var(--sub)}
+.hf{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:12px 0 0;padding:8px 10px;border:2px solid var(--ink);border-radius:10px;background:#fff4d6;font-weight:700;font-size:14px;word-break:keep-all}
+.hf button{flex:none;border:2px solid var(--ink);border-radius:8px;background:#fff;font-weight:700;font-size:13px;min-height:36px;padding:0 10px}
+/* ── 07 학원 시간표 · 08 교재 ── */
+.sec{margin-top:14px;background:#fff;border:2.5px solid var(--ink);border-radius:16px;overflow:hidden}
+.ttb{--c:#00b3a4;--cl:#5fe0d4;--cd:#00857a;--ci:#15171c}
+.bks{--c:#a0522d;--cl:#f0a875;--cd:#a0522d;--ci:#ffffff}
+.tl2{padding:12px 12px 4px}
+.ax2,.tr2{display:grid;grid-template-columns:46px minmax(0,1fr) 28px;gap:6px;align-items:center}
+.ax2{height:18px;font:600 12px/1 Oswald,sans-serif;color:var(--sub)}
+.tk2{position:relative;height:100%}
+.tk2 span{position:absolute;top:0;transform:translateX(-50%);white-space:nowrap}
+.tr2{width:100%;min-height:46px;border:0;background:none;padding:3px 4px;margin:1px 0;border-radius:10px;text-align:left}
+.tr2.on{background:#eef0f3;box-shadow:inset 0 0 0 2px var(--ink)}
+.dl2{font-family:'Black Han Sans',sans-serif;font-size:17px;line-height:1.05}
+.dl2 small{display:block;margin-top:2px;font:600 12px/1.2 Oswald,'Noto Sans KR',sans-serif;color:var(--sub)}
+.tr2.today .dl2 small{color:#e0204f;font-weight:700}
+.rail{position:relative;height:32px;border-radius:7px;background:repeating-linear-gradient(90deg,#d5d8de 0 1px,transparent 1px 20%),#f7f8fa}
+.bk2{position:absolute;top:0;bottom:0;border:2px solid var(--ink);border-radius:6px;background:var(--c);color:var(--ci);font-size:12.5px;font-weight:900;display:flex;align-items:center;padding:0 4px;overflow:hidden;white-space:nowrap}
+.bk2.m{background:repeating-linear-gradient(135deg,var(--c) 0 4px,#ffffff 4px 9px)}
+.bk2.m span{background:#fff;color:var(--ink);border-radius:3px;padding:0 3px}
+.off2{position:absolute;inset:0;display:flex;align-items:center;padding-left:8px;font-size:13px;font-weight:700;color:var(--sub)}
+.nw{position:absolute;top:-5px;bottom:-5px;width:3px;margin-left:-1.5px;background:#e0204f;border-radius:2px}
+.c2{display:flex;justify-content:center}
+.c2 b{min-width:24px;height:24px;padding:0 6px;border-radius:12px;background:var(--ink);color:#fff;font:700 13px/24px Oswald,sans-serif;text-align:center}
+.lg2{display:flex;flex-wrap:wrap;gap:4px 14px;padding:6px 14px 0;font-size:12.5px;font-weight:700;color:var(--sub)}
+.lg2 span{display:inline-flex;align-items:center;gap:5px}
+.sw2{width:18px;height:11px;border:2px solid var(--ink);border-radius:3px;background:var(--ink)}
+.sw2.m{background:repeating-linear-gradient(135deg,var(--ink) 0 3px,#fff 3px 6px)}
+.cb2{min-width:18px;height:18px;padding:0 4px;border-radius:9px;background:var(--ink);color:#fff;font:700 11px/18px Oswald,sans-serif;text-align:center}
+.dline{margin:12px 14px 14px;padding:10px 12px 4px;border:2px solid var(--ink);border-radius:12px;background:#f7f8fa}
+.dline h3{margin:0 0 4px;font-family:'Black Han Sans',sans-serif;font-weight:400;font-size:18px;line-height:1.2}
+.dline h3 small{font:700 13px 'Noto Sans KR',sans-serif;color:var(--sub);margin-left:6px}
+.cls{display:flex;align-items:center;gap:8px;padding:8px 0;border-top:1.5px dashed var(--line);font-weight:700;font-size:15px;flex-wrap:wrap}
+.cls:first-of-type{border-top:0}
+.cls .tt{font:600 15px/1 Oswald,sans-serif;white-space:nowrap;min-width:94px}
+.cls .kd{font-size:12.5px;color:var(--sub)}
+.shelf2{display:flex;flex-wrap:wrap;gap:24px 18px;align-items:flex-end;padding:32px 14px 10px}
+.bg2{display:flex;flex-direction:column;gap:6px}
+.sp2{display:flex;align-items:flex-end;gap:4px;padding:0 3px;border-bottom:6px solid var(--ink)}
+.spn{position:relative;width:40px;border:2.5px solid var(--ink);border-bottom:0;border-radius:6px 6px 0 0;padding:0;color:var(--ci);display:flex;justify-content:center;transition:transform .15s}
+.spn::before{content:"";position:absolute;left:0;right:0;top:7px;height:3px;background:rgba(255,255,255,.55)}
+.spn span{writing-mode:vertical-rl;font-size:13px;font-weight:900;padding:16px 0 10px;white-space:nowrap;letter-spacing:.5px}
+.spn b{position:absolute;top:-26px;left:50%;transform:translateX(-50%);min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:var(--ink);color:#fff;font:700 12px/20px Oswald,sans-serif;text-align:center}
+.spn.on{transform:translateY(-8px);outline:3px solid #ffc21a;outline-offset:2px}
+.bl2{font-family:'Black Han Sans',sans-serif;font-size:15px;color:var(--cd);padding-left:3px}
+.hint2{padding:0 14px 4px;font-size:13px;font-weight:700;color:var(--sub)}
+.full2{margin:6px 14px 12px;font-size:14px}
+.full2 summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:700;color:var(--sub)}
+.full2 ul{margin:0;padding:0;list-style:none}
+.full2 li{display:flex;gap:10px;padding:8px 0;border-top:1.5px dashed var(--line);word-break:keep-all}
+.full2 li i{flex:none;font-style:normal;font-weight:900;width:2.4em}
+@media (max-width:380px){.ax2,.tr2{grid-template-columns:40px minmax(0,1fr) 26px;gap:5px}.bk2{font-size:12px;padding:0 3px}.spn{width:37px}}
 @media (max-width:380px){.ttl{font-size:21px}.tab .nm{font-size:14.5px}.ib .lab{display:none}.ib.hist{width:44px;padding:0;justify-content:center}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -201,6 +253,22 @@ button{cursor:pointer}
   <section class="hwb" id="hwBox" aria-label="학원 숙제">
     <div class="ph"><div><span class="n">06</span><h2>학원 숙제</h2><div class="s" id="hwSub">오늘 학원</div></div><div class="cnt" id="hwCnt">0 / 0</div></div>
     <div class="list" id="hwList"><div class="empty">숙제를 불러오는 중…</div></div>
+  </section>
+
+  <section class="sec ttb" id="ttBox" aria-label="학원 시간표">
+    <div class="ph"><div><span class="n">07</span><h2>학원 시간표</h2><div class="s" id="ttSub">이번 주</div></div><div class="cnt" id="ttCnt">27h</div></div>
+    <div class="tl2">
+      <div class="ax2" aria-hidden="true"><span></span><span class="tk2"><span style="left:0">17시</span><span style="left:20%">18</span><span style="left:40%">19</span><span style="left:60%">20</span><span style="left:80%">21</span><span style="left:100%">22</span></span><span></span></div>
+      <div id="ttRows"></div>
+    </div>
+    <div class="lg2"><span><i class="sw2"></i>수업</span><span><i class="sw2 m"></i>메타 (자습)</span><span><b class="cb2">2</b>그날 마감 숙제</span></div>
+    <div class="dline" id="ttDay"></div>
+  </section>
+
+  <section class="sec bks" id="bkBox" aria-label="교재">
+    <div class="ph"><div><span class="n">08</span><h2>교재</h2><div class="s">책을 누르면 그 책 숙제만 위에 모아 보여요</div></div><div class="cnt" id="bkCnt">9권</div></div>
+    <div class="shelf2" id="shelf"></div>
+    <details class="full2"><summary>교재 정식 이름</summary><ul id="bkFull"></ul></details>
   </section>
 
   <div class="foot"><button class="lnk" id="btnRole"></button></div>
@@ -259,16 +327,30 @@ const CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke
 const LOCK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10.5" width="15" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg>';
 const EYE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
 
-/* 학원 시간표 (요일 0=일 … 6=토): [과목, 수업/메타, 시작] — 숙제 칸 위 '오늘 학원' 줄에 써요 */
+/* 학원 시간표 (요일 0=일 … 6=토): [과목, 수업/메타, 시작, 끝] — 06 숙제 칸의 '오늘 학원' 줄과 07 시간표에 써요
+   시간표가 바뀌면 여기만 고치면 돼요. */
 const WEEK = {
-  1:[['수학','수업','17:00'],['영어','메타','19:35'],['국어','메타','20:50']],
-  2:[['수학','메타','17:00'],['수학','수업','19:35']],
-  3:[['수학','수업','17:00']],
-  4:[['영어','수업','17:00']],
-  5:[['국어','수업','17:00']],
+  1:[['수학','수업','17:00','19:25'],['영어','메타','19:35','20:45'],['국어','메타','20:50','22:00']],
+  2:[['수학','메타','17:00','19:25'],['수학','수업','19:35','22:00']],
+  3:[['수학','수업','17:00','22:00']],
+  4:[['영어','수업','17:00','22:00']],
+  5:[['국어','수업','17:00','22:00']],
   6:[],
-  0:[['과학','수업','17:00']]
+  0:[['과학','수업','17:00','19:25']]
 };
+const LOC = {1:'중등관', 2:'중등관', 3:'중등관', 4:'중등관', 5:'중등관', 6:'', 0:'4관 2층'};
+/* 교재 (08 책장). t는 시트 '숙제' 탭의 '교재' 칸과 같은 이름이에요. h는 책 높이(px) */
+const BOOKS = [
+  {s:'수학', t:'마플 시너지 공통수학1', f:'MAPL 마플 시너지 공통수학 1 (2027년용, 2022 개정 교육과정)', h:176},
+  {s:'수학', t:'ㅅㅎ노트', f:'ㅅㅎ노트 (수학 선생님 전용교재, 학원 배부)', h:122},
+  {s:'영어', t:'워드마스터 수능2000', f:'워드마스터 Word Master 수능 2000 (2022 개정 교육과정)', h:190},
+  {s:'영어', t:'블랙라벨 내신 어법', f:'BLACKLABEL 블랙라벨 영어 내신 어법 (2027년용, 2022 개정 교육과정)', h:172},
+  {s:'영어', t:'올림포스 영어독해', f:'2027 올림포스 전국연합학력평가 기출문제집 영어독해 (고1)', h:182},
+  {s:'영어', t:'마더텅 미니모의고사', f:'마더텅 수능기출 전국연합 학력평가 20분 미니모의고사 24회 고1 영어 영역 (2026년)', h:168},
+  {s:'국어', t:'매3비', f:'매3비 매일 지문 3개씩 공부하는 비문학 독서 수능 기출 (2027 매3비)', h:122},
+  {s:'국어', t:'100인의 지혜 문학', f:'100인의 지혜 문학 (2027년용, 2022 개정 교육과정)', h:178},
+  {s:'과학', t:'오투 통합과학1', f:'오투 고등 통합과학 1 (2027년, 2022 개정 교육과정)', h:160}
+];
 const SUBJ = {'수학':{c:'#1e7bff', ci:'#ffffff'}, '영어':{c:'#ff3d6e', ci:'#ffffff'}, '국어':{c:'#12a150', ci:'#ffffff'}, '과학':{c:'#ff7a1a', ci:'#15171c'}};
 
 const $ = id => document.getElementById(id);
@@ -409,7 +491,7 @@ function apply(r){
 }
 
 /* ── 화면 그리기 ── */
-function render(){ renderHead(); renderTabs(); renderPanel(); renderHw(); }
+function render(){ renderHead(); renderTabs(); renderPanel(); renderHw(); renderTT(); renderBooks(); }
 
 function renderHead(){
   const p = parts(S.date);
@@ -695,7 +777,8 @@ function cancelEdit(){ S.pw = null; S.edit = null; closeScreen('edit'); }
 
 /* ── 06 학원 숙제: 구글 시트 '숙제' 탭에서 불러오고, 체크하면 시트에 저장해요 (가족 폰 모두 같이 보여요) ──
    체크해도 그 자리에 남고 빨간 줄이 그어져요. 다 한 숙제는 마감일이 지나면 '지난 완료 숙제'로 접혀요. */
-const H = {items:[], today:null, loaded:false, err:false, pending:0, openOld:false, last:0};
+const H = {items:[], today:null, loaded:false, err:false, pending:0, openOld:false, last:0, book:null};
+const inBook = x => !H.book || String(x.book || '').startsWith(H.book);
 const dnum = d => { const p = parts(d); return Date.UTC(p.y, p.m - 1, p.d) / 864e5; };
 const hwDay = () => H.today || S.today;
 const hwN = x => dnum(x.due) - dnum(hwDay());
@@ -723,8 +806,8 @@ function renderHw(){
   const w = WEEK[parts(t).w] || [];
   $('hwSub').textContent = w.length ? '오늘 학원 · ' + w.map(c => `${c[0]} ${c[1]} ${c[2]}`).join(', ') : '오늘은 학원 없는 날';
   const ro = S.role !== 'kid';
-  const act = H.items.filter(x => !(x.done && hwN(x) < 0)).sort(byDue);
-  const old = H.items.filter(x => x.done && hwN(x) < 0).sort((a, b) => byDue(b, a));
+  const act = H.items.filter(x => inBook(x) && !(x.done && hwN(x) < 0)).sort(byDue);
+  const old = H.items.filter(x => inBook(x) && x.done && hwN(x) < 0).sort((a, b) => byDue(b, a));
   $('hwCnt').textContent = `${act.filter(x => x.done).length} / ${act.length}`;
   let body;
   if (!H.loaded) body = `<div class="empty">${H.err ? '숙제를 불러오지 못했어요.<br>잠시 후 다시 열어 주세요.' : '숙제를 불러오는 중…'}</div>`;
@@ -738,13 +821,14 @@ function renderHw(){
     }).join('') : '<div class="empty">남은 숙제가 없어요.</div>';
     if (old.length) body += `<details class="hold" id="hwOld"${H.openOld ? ' open' : ''}><summary>지난 완료 숙제 ${old.length}개</summary>${old.map(x => hwRow(x, ro)).join('')}</details>`;
   }
+  if (H.book && H.loaded) body = `<div class="hf"><span>${esc(H.book)} 숙제만 보는 중</span><button type="button" data-hwall="1">전체 보기</button></div>` + body;
   const list = $('hwList'); list.innerHTML = body; list.classList.toggle('ro', ro);
 }
 
 function applyHw(r){
   if (!r || !Array.isArray(r.items)) return;
   H.items = r.items; H.today = r.today || H.today; H.loaded = true; H.err = false; H.last = Date.now();
-  if (S.loaded) renderHw();
+  if (S.loaded) { renderHw(); renderTT(); renderBooks(); }
 }
 async function loadHw(){
   if (H.pending) return;
@@ -770,8 +854,68 @@ function pollHw(){
   if (Date.now() - H.last > 50000) loadHw();
 }
 
+/* ── 07 학원 시간표 (이번 주, 17~22시) · 08 교재 책장 ── */
+const TT = {sel:null};
+const T0 = 17*60, T1 = 22*60;
+const toMin = t => { const p = String(t).split(':').map(Number); return p[0]*60 + (p[1] || 0); };
+const pc = m => (m - T0) / (T1 - T0) * 100;
+const ymdOfNum = n => new Date(n * 864e5).toISOString().slice(0, 10);
+const hmTxt = m => `${Math.floor(m/60)}시간${m % 60 ? ` ${m % 60}분` : ''}`;
+function renderTT(){
+  const t = hwDay(), box = $('ttBox');
+  box.hidden = !!S.locked;
+  if (S.locked || !t) return;
+  const tw = parts(t).w, mon = dnum(t) - (tw + 6) % 7;
+  if (TT.sel == null) TT.sel = tw;
+  let cls = 0, meta = 0;
+  Object.values(WEEK).forEach(d => d.forEach(c => { const m = toMin(c[3]) - toMin(c[2]); if (c[1] === '메타') meta += m; else cls += m; }));
+  const mp = parts(ymdOfNum(mon)), sp = parts(ymdOfNum(mon + 6));
+  $('ttSub').textContent = `이번 주 ${mp.m}/${mp.d}~${sp.m}/${sp.d} · 수업 ${hmTxt(cls)}, 메타 ${hmTxt(meta)}`;
+  $('ttCnt').textContent = `${Math.round((cls + meta) / 6) / 10}h`;
+  const nowM = toMin(hm());
+  $('ttRows').innerHTML = [1,2,3,4,5,6,0].map(w => {
+    const ymd = ymdOfNum(mon + (w + 6) % 7), p = parts(ymd), isT = ymd === t;
+    const due = H.items.filter(x => !x.done && x.due === ymd).length;
+    const blocks = WEEK[w].map(([s, k, a, b]) => { const c = SUBJ[s]; return `<span class="bk2${k === '메타' ? ' m' : ''}" style="--c:${c.c};--ci:${c.ci};left:${pc(toMin(a))}%;width:${pc(toMin(b)) - pc(toMin(a))}%"><span>${s}</span></span>`; }).join('');
+    const now = isT && nowM >= T0 && nowM <= T1 ? `<i class="nw" style="left:${pc(nowM)}%"></i>` : '';
+    return `<button type="button" class="tr2${w === TT.sel ? ' on' : ''}${isT ? ' today' : ''}" data-dow="${w}" aria-pressed="${w === TT.sel}" aria-label="${DOW[w]}요일${due ? `, 마감 숙제 ${due}개` : ''}">
+      <span class="dl2">${DOW[w]}<small>${isT ? '오늘' : `${p.m}/${p.d}`}</small></span>
+      <span class="rail">${blocks || '<span class="off2">학원 없음</span>'}${now}</span>
+      <span class="c2">${due ? `<b>${due}</b>` : ''}</span></button>`;
+  }).join('');
+  const w = TT.sel, ymd = ymdOfNum(mon + (w + 6) % 7), p = parts(ymd), list = WEEK[w];
+  const due = H.items.filter(x => !x.done && x.due === ymd).length;
+  $('ttDay').innerHTML = `<h3>${p.m}월 ${p.d}일 ${DOW[w]}요일<small>${LOC[w] ? esc(LOC[w]) : ''}${due ? ` · 이날 마감 숙제 ${due}개` : ''}</small></h3>` +
+    (list.length ? list.map(([s, k, a, b]) => { const c = SUBJ[s]; return `<div class="cls"><span class="tt">${a}~${b}</span><span class="sj" style="--c:${c.c};--ci:${c.ci}">${s}</span>${k === '메타' ? '메타 <span class="kd">자습</span>' : '수업'}</div>`; }).join('')
+      : '<div class="cls">학원 수업이 없는 날이에요.</div>');
+}
+function renderBooks(){
+  const box = $('bkBox');
+  box.hidden = !!S.locked;
+  if (S.locked) return;
+  $('bkCnt').textContent = `${BOOKS.length}권`;
+  $('shelf').innerHTML = ['수학','영어','국어','과학'].map(s => {
+    const c = SUBJ[s], list = BOOKS.filter(b => b.s === s);
+    return `<div class="bg2" style="--c:${c.c};--ci:${c.ci}"><div class="sp2">${list.map((b, i) => {
+      const n = H.items.filter(x => !x.done && String(x.book || '').startsWith(b.t)).length, on = H.book === b.t;
+      return `<button type="button" class="spn${on ? ' on' : ''}" data-book="${esc(b.t)}" aria-pressed="${on}" style="height:${b.h}px;background:color-mix(in srgb, ${c.c}, #000 ${i * 10}%)" aria-label="${esc(b.t)} 숙제 보기${n ? `, 남은 숙제 ${n}개` : ''}">${n ? `<b>${n}</b>` : ''}<span>${esc(b.t)}</span></button>`;
+    }).join('')}</div><span class="bl2" style="color:${c.c}">${s} ${list.length}권</span></div>`;
+  }).join('');
+}
+$('bkFull').innerHTML = BOOKS.map(b => `<li><i style="color:${SUBJ[b.s].c}">${b.s}</i><span>${esc(b.f)}</span></li>`).join('');
+
 /* ── 이벤트 ── */
-$('hwList').addEventListener('click', ev => { const b = ev.target.closest('[data-hw]'); if (b && !b.disabled) toggleHw(b.dataset.hw); });
+$('hwList').addEventListener('click', ev => {
+  if (ev.target.closest('[data-hwall]')) { H.book = null; renderHw(); renderBooks(); return; }
+  const b = ev.target.closest('[data-hw]'); if (b && !b.disabled) toggleHw(b.dataset.hw);
+});
+$('ttRows').addEventListener('click', ev => { const r = ev.target.closest('[data-dow]'); if (r) { TT.sel = +r.dataset.dow; renderTT(); } });
+$('shelf').addEventListener('click', ev => {
+  const b = ev.target.closest('[data-book]'); if (!b) return;
+  H.book = H.book === b.dataset.book ? null : b.dataset.book;
+  renderHw(); renderBooks();
+  if (H.book) $('hwBox').scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block:'start'});
+});
 $('hwList').addEventListener('toggle', ev => { if (ev.target.id === 'hwOld') H.openOld = ev.target.open; }, true);
 $('tabs').addEventListener('click', ev => { const t = ev.target.closest('.tab'); if (!t) return; S.cat = +t.dataset.i; renderTabs(); renderPanel(); });
 $('panel').addEventListener('click', ev => {
@@ -815,6 +959,7 @@ loadDay(null).then(() => clearTimeout(slow));
 loadHw();
 setInterval(poll, 20000);
 setInterval(pollHw, 10000);
+setInterval(() => { if (S.loaded && !S.locked) renderTT(); }, 60000);
 setInterval(() => { if (S.loaded) tick(); }, 250);
 }
 </script>
